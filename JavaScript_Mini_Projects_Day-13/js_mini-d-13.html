@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Mini Projects Day-13</title>
+    <style>
+        /* Project-1 */
+        .controls1 {
+            margin-bottom: 20px;
+        }
+
+        .product1 {
+            background: white;
+            padding: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .product1:hover {
+            background: #e3f2fd;
+        }
+
+        #details1 {
+            background: white;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+
+        /* Project-2 */
+
+        input {
+            padding: 10px;
+            width: 250px;
+        }
+
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        #movieBox2 {
+            background: white;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 6px;
+            display: none;
+        }
+
+        img {
+            width: 200px;
+        }
+
+        /* Project-3 */
+        #weatherBox3 {
+            background: white;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 6px;
+            display: none;
+        }
+
+        /* Project-4 */
+        .employee4 {
+            background: white;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        /* Project-5 */
+        #cryptoContainer5 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .cryptoCard5 {
+            background: #1e293b;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .cryptoName5 {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .cryptoPrice5 {
+            font-size: 20px;
+            margin: 8px 0;
+        }
+
+        .green5 {
+            color: #22c55e;
+        }
+
+        .red5 {
+            color: #ef4444;
+        }
+
+        /* Project-6 */
+        #countryBox6 {
+            background: white;
+            padding: 20px;
+            margin-top: 15px;
+            border-radius: 8px;
+            max-width: 400px;
+        }
+
+        #flag6 {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Project-1 -->
+    <h4>Mini Project 1 : E-Commerce Product Catalog </h4>
+
+    <div class="controls1">
+        <button onclick="filterPrice1()">Show Below $500</button>
+        <button onclick="sortPrice1()">Sort Price Low → High</button>
+        <button onclick="loadProducts1()">Reset</button>
+    </div>
+
+    <div id="productList1"></div>
+
+    <div id="details1">
+        <h3>Product Details</h3>
+        <p id="detailText1">Click a product to see details</p>
+    </div>
+
+    <script>
+        let products1 = [];
+
+        // Fetch products from JSON
+        function loadProducts1() {
+            fetch("products1.json")
+                .then(res => res.json())
+                .then(data => {
+                    products1 = data;
+                    displayProducts1(products1);
+                });
+        }
+
+        // Display product list
+        function displayProducts1(list1) {
+            let productDiv1 = document.getElementById("productList1");
+            productDiv1.innerHTML = "";
+
+            list1.forEach(product1 => {
+                let div1 = document.createElement("div");
+                div1.className = "product1";
+                div1.innerHTML = `
+            <strong>${product1.name}</strong><br>
+            Price: $${product1.price}<br>
+            Category: ${product1.category}
+        `;
+                div1.onclick = () => showDetails1(product1);
+                productDiv1.appendChild(div1);
+            });
+        }
+
+        // Filter price below 500
+        function filterPrice1() {
+            let filtered1 = products1.filter(p1 => p1.price < 500);
+            displayProducts1(filtered1);
+        }
+
+        // Sort price low to high
+        function sortPrice1() {
+            let sorted1 = [...products1].sort((a1, b1) => a1.price - b1.price);
+            displayProducts1(sorted1);
+        }
+
+        // Show product details
+        function showDetails1(product1) {
+            document.getElementById("detailText1").innerHTML = `
+        <b>Name:</b> ${product1.name}<br>
+        <b>Price:</b> $${product1.price}<br>
+        <b>Category:</b> ${product1.category}<br>
+        <b>Description:</b> ${product1.description}
+    `;
+        }
+
+        // Load on page start
+        loadProducts1();
+    </script>
+
+    <hr>
+
+    <!-- Project-2 -->
+    <h4>Mini Project : 2 Movie Search App (Fetch API + Async/Await) </h4>
+    <input type="text" id="movieInput2" placeholder="Enter movie name">
+    <button onclick="searchMovie2()">Search</button>
+
+    <div id="movieBox2">
+        <h3 id="movieTitle2"></h3>
+        <p id="movieYear2"></p>
+        <p id="moviePlot2"></p>
+        <img id="moviePoster2">
+    </div>
+
+    <script>
+        async function searchMovie2() {
+            let movieName2 = document.getElementById("movieInput2").value;
+
+            if (movieName2 === "") {
+                alert("Please enter a movie name");
+                return;
+            }
+
+            let apiKey2 = "YOUR_API_KEY";   // Replace with your OMDb API key
+            let url2 = `https://www.omdbapi.com/?t=${movieName2}&apikey=${apiKey2}`;
+
+            try {
+                let response2 = await fetch(url2);
+                let data2 = await response2.json();
+
+                if (data2.Response === "False") {
+                    alert("Movie not found!");
+                    return;
+                }
+
+                document.getElementById("movieBox2").style.display = "block";
+                document.getElementById("movieTitle2").innerText = data2.Title;
+                document.getElementById("movieYear2").innerText = "Year: " + data2.Year;
+                document.getElementById("moviePlot2").innerText = "Plot: " + data2.Plot;
+                document.getElementById("moviePoster2").src = data2.Poster;
+
+            } catch (error2) {
+                alert("Error fetching movie data");
+            }
+        }
+    </script>
+
+    <hr>
+
+    <!-- Project-3 -->
+    <h4>Mini project 3: Weather App </h4>
+
+    <input type="text" id="cityInput3" placeholder="Enter city name">
+    <button onclick="getWeather3()">Get Weather</button>
+
+    <div id="weatherBox3">
+        <h3 id="cityName3"></h3>
+        <p id="temp3"></p>
+        <p id="desc3"></p>
+        <p id="humidity3"></p>
+    </div>
+
+    <script>
+        async function getWeather3() {
+            let city3 = document.getElementById("cityInput3").value;
+
+            if (city3 === "") {
+                alert("Please enter a city name");
+                return;
+            }
+
+            let apiKey3 = "YOUR_API_KEY";   // OpenWeather API key
+            let url3 = `https://api.openweathermap.org/data/2.5/weather?q=${city3}&appid=${apiKey3}&units=metric`;
+
+            try {
+                let response3 = await fetch(url3);
+                let data3 = await response3.json();
+
+                if (data3.cod !== 200) {
+                    alert("City not found!");
+                    return;
+                }
+
+                document.getElementById("weatherBox3").style.display = "block";
+                document.getElementById("cityName3").innerText = data3.name;
+                document.getElementById("temp3").innerText = "Temperature: " + data3.main.temp + "°C";
+                document.getElementById("desc3").innerText = "Weather: " + data3.weather[0].description;
+                document.getElementById("humidity3").innerText = "Humidity: " + data3.main.humidity + "%";
+
+            } catch (error3) {
+                alert("Error fetching weather data");
+            }
+        }
+    </script>
+
+
+    <hr>
+
+    <!-- Project-4 -->
+    <h4>Mini project 4: Employee Management System </h4>
+
+    <div>
+        <input id="nameInput4" placeholder="Name">
+        <input id="positionInput4" placeholder="Position">
+        <input id="salaryInput4" placeholder="Salary" type="number">
+        <button onclick="addEmployee4()">Add Employee</button>
+    </div>
+
+    <div id="employeeList4"></div>
+
+    <script>
+        let employees4 = [];
+
+        // Fetch employees from JSON
+        function loadEmployees4() {
+            fetch("employees4.json")
+                .then(res4 => res4.json())
+                .then(data4 => {
+                    employees4 = data4;
+                    displayEmployees4();
+                });
+        }
+
+        // Display employees
+        function displayEmployees4() {
+            let list4 = document.getElementById("employeeList4");
+            list4.innerHTML = "";
+
+            employees4.forEach(emp4 => {
+                let div4 = document.createElement("div");
+                div4.className = "employee4";
+                div4.innerHTML = `
+            <b>${emp4.name}</b><br>
+            Position: ${emp4.position}<br>
+            Salary: $${emp4.salary}<br>
+            <button onclick="deleteEmployee4(${emp4.id})">Delete</button>
+        `;
+                list4.appendChild(div4);
+            });
+        }
+
+        // Add employee
+        function addEmployee4() {
+            let name4 = document.getElementById("nameInput4").value;
+            let position4 = document.getElementById("positionInput4").value;
+            let salary4 = document.getElementById("salaryInput4").value;
+
+            if (name4 === "" || position4 === "" || salary4 === "") {
+                alert("Fill all fields");
+                return;
+            }
+
+            let newEmp4 = {
+                id: Date.now(),
+                name: name4,
+                position: position4,
+                salary: Number(salary4)
+            };
+
+            employees4.push(newEmp4);
+            displayEmployees4();
+        }
+
+        // Delete employee
+        function deleteEmployee4(id4) {
+            employees4 = employees4.filter(emp4 => emp4.id !== id4);
+            displayEmployees4();
+        }
+
+        // Load when page opens
+        loadEmployees4();
+    </script>
+    <hr>
+
+    <!-- Project-5 -->
+    <h4>Mini Project 5: Crypto Tracker </h4>
+
+    <div id="cryptoContainer5"></div>
+
+    <script>
+        let cryptoData5 = [];
+
+        // Fetch crypto data
+        async function fetchCrypto5() {
+            try {
+                let url5 = "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=10&page=1&sparkline=false";
+                let response5 = await fetch(url5);
+                cryptoData5 = await response5.json();
+                displayCrypto5();
+            } catch (error5) {
+                console.log("Error fetching crypto data");
+            }
+        }
+
+        // Display crypto cards
+        function displayCrypto5() {
+            let container5 = document.getElementById("cryptoContainer5");
+            container5.innerHTML = "";
+
+            cryptoData5.forEach(coin5 => {
+                let change5 = coin5.price_change_percentage_24h;
+                let changeClass5 = change5 >= 0 ? "green5" : "red5";
+
+                let div5 = document.createElement("div");
+                div5.className = "cryptoCard5";
+                div5.innerHTML = `
+            <div class="cryptoName5">${coin5.name} (${coin5.symbol.toUpperCase()})</div>
+            <div class="cryptoPrice5">$${coin5.current_price}</div>
+            <div class="${changeClass5}">
+                24h Change: ${change5.toFixed(2)}%
+            </div>
+        `;
+                container5.appendChild(div5);
+            });
+        }
+
+        // Auto refresh every 60 seconds
+        setInterval(fetchCrypto5, 60000);
+
+        // Initial load
+        fetchCrypto5();
+    </script>
+
+    <hr>
+
+    <!-- Project-6 -->
+    <h4>Mini Project 6: Country Explorer </h4>
+    <input type="text" id="searchInput6" placeholder="Search country..." onkeyup="filterCountries6()">
+
+    <br>
+
+    <select id="countrySelect6" onchange="showCountry6()">
+        <option value="">Select a country</option>
+    </select>
+
+    <div id="countryBox6">
+        <img id="flag6">
+        <p id="capital6"></p>
+        <p id="region6"></p>
+        <p id="population6"></p>
+    </div>
+
+    <script>
+        let countries6 = [];
+
+        // Fetch all countries
+        async function fetchCountries6() {
+            let url6 = "https://restcountries.com/v3.1/all";
+            let response6 = await fetch(url6);
+            let data6 = await response6.json();
+            countries6 = data6;
+            populateDropdown6(data6);
+        }
+
+        // Populate dropdown
+        function populateDropdown6(list6) {
+            let select6 = document.getElementById("countrySelect6");
+            select6.innerHTML = `<option value="">Select a country</option>`;
+
+            list6.forEach(country6 => {
+                let option6 = document.createElement("option");
+                option6.value = country6.name.common;
+                option6.textContent = country6.name.common;
+                select6.appendChild(option6);
+            });
+        }
+
+        // Display selected country
+        function showCountry6() {
+            let selected6 = document.getElementById("countrySelect6").value;
+            let country6 = countries6.find(c => c.name.common === selected6);
+
+            if (!country6) return;
+
+            document.getElementById("flag6").src = country6.flags.png;
+            document.getElementById("capital6").innerText = "Capital: " + (country6.capital ? country6.capital[0] : "N/A");
+            document.getElementById("region6").innerText = "Region: " + country6.region;
+            document.getElementById("population6").innerText = "Population: " + country6.population.toLocaleString();
+        }
+
+        // Search filter
+        function filterCountries6() {
+            let search6 = document.getElementById("searchInput6").value.toLowerCase();
+            let filtered6 = countries6.filter(c6 =>
+                c6.name.common.toLowerCase().includes(search6)
+            );
+            populateDropdown6(filtered6);
+        }
+
+        // Load data
+        fetchCountries6();
+    </script>
+
+    <hr>
+
+
+</body>
+
+</html>

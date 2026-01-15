@@ -1,0 +1,5 @@
+[
+  { "id": 1, "name": "John", "position": "Manager", "salary": 6000 },
+  { "id": 2, "name": "Sara", "position": "Developer", "salary": 5000 },
+  { "id": 3, "name": "Mike", "position": "Designer", "salary": 4500 }
+]

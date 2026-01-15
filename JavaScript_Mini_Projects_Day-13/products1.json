@@ -1,0 +1,7 @@
+[
+  { "id": 1, "name": "Laptop", "price": 800, "category": "Electronics", "description": "High performance laptop" },
+  { "id": 2, "name": "Headphones", "price": 150, "category": "Electronics", "description": "Noise cancelling headphones" },
+  { "id": 3, "name": "Shoes", "price": 120, "category": "Fashion", "description": "Running shoes" },
+  { "id": 4, "name": "Smart Watch", "price": 300, "category": "Electronics", "description": "Fitness tracking watch" },
+  { "id": 5, "name": "Backpack", "price": 80, "category": "Fashion", "description": "Travel backpack" }
+]

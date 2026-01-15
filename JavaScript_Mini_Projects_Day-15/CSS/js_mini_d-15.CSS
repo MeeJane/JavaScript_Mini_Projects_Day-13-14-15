@@ -1,0 +1,132 @@
+/* Project-1 */
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f9ff;
+    padding: 30px;
+}
+
+h4 {
+    color: #1e3a8a;
+    margin-bottom: 15px;
+}
+
+input {
+    padding: 10px;
+    width: 300px;
+    margin-bottom: 5px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 10px 16px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+span {
+    font-size: 14px;
+}
+
+/* Project-2 */
+button {
+    padding: 10px 16px;
+    background: #ea580c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+ul {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    max-width: 500px;
+}
+
+ul li {
+    margin: 5px 0;
+    font-weight: bold;
+}
+
+/* Project-3 */
+#result3 {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Project-4 */
+#errorList4 {
+    list-style-type: none;
+    padding: 0;
+}
+
+#errorList4 li {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+/* Project-5 */
+form {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+}
+
+
+
+#errorList5 {
+    list-style-type: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+#errorList5 li {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    margin-bottom: 5px;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+/* Project-6*/
+#logList6 {
+    list-style-type: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+#logList6 li {
+    padding: 8px;
+    border-radius: 4px;
+    margin-bottom: 5px;
+}
+
+.log6 {
+    background: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+.warn6 {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+}
+
+.error6 {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}

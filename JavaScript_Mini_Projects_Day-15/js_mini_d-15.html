@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Mini-Projects Day-15</title>
+    <link rel="stylesheet" href="CSS/js_mini_d-15.CSS">
+</head>
+
+<body>
+    <!-- Project-1 -->
+    <h4>Mini Project 1: User Registration Form with Validation & Error Handling</h4>
+
+    <form id="regForm1">
+        <label>Name:</label><br>
+        <input type="text" id="name1"><br>
+        <span id="errorName1" style="color:red;"></span><br>
+
+        <label>Email:</label><br>
+        <input type="email" id="email1"><br>
+        <span id="errorEmail1" style="color:red;"></span><br>
+
+        <label>Password:</label><br>
+        <input type="password" id="password1"><br>
+        <span id="errorPass1" style="color:red;"></span><br>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <script>
+        document.getElementById("regForm1").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            // Clear previous errors
+            document.getElementById("errorName1").innerText = "";
+            document.getElementById("errorEmail1").innerText = "";
+            document.getElementById("errorPass1").innerText = "";
+
+            try {
+                let name1 = document.getElementById("name1").value.trim();
+                let email1 = document.getElementById("email1").value.trim();
+                let password1 = document.getElementById("password1").value.trim();
+
+                if (!name1) throw { field: "name", message: "Name is required" };
+                if (!email1) throw { field: "email", message: "Email is required" };
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email1)) throw { field: "email", message: "Email is invalid" };
+                if (!password1) throw { field: "password", message: "Password is required" };
+
+                alert("Registration successful!");
+                document.getElementById("regForm1").reset();
+
+            } catch (err) {
+                if (err.field === "name") document.getElementById("errorName1").innerText = err.message;
+                if (err.field === "email") document.getElementById("errorEmail1").innerText = err.message;
+                if (err.field === "password") document.getElementById("errorPass1").innerText = err.message;
+            }
+        });
+    </script>
+
+    <hr>
+
+    <!-- Project-2 -->
+
+    <h4>Mini Project 2. API Response Logger</h4>
+
+    <button id="fetchBtn2">Fetch Users</button>
+
+    <ul id="userList2"></ul>
+
+    <script>
+        async function fetchAPI2() {
+            const userList2 = document.getElementById("userList2");
+            userList2.innerHTML = ""; // Clear previous list
+
+            try {
+                let response2 = await fetch("https://jsonplaceholder.typicode.com/users"); // Sample API
+                if (!response2.ok) throw new Error("API request failed with status " + response2.status);
+
+                let data2 = await response2.json();
+
+                data2.forEach(user2 => {
+                    let li2 = document.createElement("li");
+                    li2.innerText = `${user2.name} - ${user2.email}`;
+                    userList2.appendChild(li2);
+                });
+
+                // Store successful response in LocalStorage
+                localStorage.setItem("apiSuccess2", JSON.stringify(data2));
+
+            } catch (error2) {
+                alert("Error fetching data. Check console or LocalStorage.");
+
+                // Store error in LocalStorage
+                let errorLog2 = JSON.parse(localStorage.getItem("apiErrors2") || "[]");
+                errorLog2.push({ message: error2.message, time: new Date().toLocaleString() });
+                localStorage.setItem("apiErrors2", JSON.stringify(errorLog2));
+            }
+        }
+
+        document.getElementById("fetchBtn2").addEventListener("click", fetchAPI2);
+    </script>
+
+    <hr>
+
+    <!-- Project-3 -->
+
+    <h4>Mini Project 3: Calculator with Error Handling</h4>
+
+    <input type="number" id="num1_3" placeholder="Enter first number">
+    <select id="operator3">
+        <option value="+">+</option>
+        <option value="-">-</option>
+        <option value="*">*</option>
+        <option value="/">/</option>
+    </select>
+    <input type="number" id="num2_3" placeholder="Enter second number">
+    <button id="calcBtn3">Calculate</button>
+
+    <p id="result3">Result: </p>
+
+    <script>
+        document.getElementById("calcBtn3").addEventListener("click", function () {
+            const result3 = document.getElementById("result3");
+            let num1 = Number(document.getElementById("num1_3").value);
+            let num2 = Number(document.getElementById("num2_3").value);
+            let op = document.getElementById("operator3").value;
+
+            try {
+                if (isNaN(num1) || isNaN(num2)) throw new Error("Both inputs must be numbers");
+                if (op === "/" && num2 === 0) throw new Error("Division by zero is not allowed");
+
+                let res3;
+                switch (op) {
+                    case "+": res3 = num1 + num2; break;
+                    case "-": res3 = num1 - num2; break;
+                    case "*": res3 = num1 * num2; break;
+                    case "/": res3 = num1 / num2; break;
+                }
+
+                result3.innerText = "Result: " + res3;
+
+            } catch (err) {
+                result3.innerText = "Error: " + err.message;
+            }
+        });
+    </script>
+
+    <hr>
+
+    <!-- Project-4 -->
+    <h4>Mini Project 4: Debugging Dashboard</h4>
+
+    <ul id="errorList4"></ul>
+    <button id="clearBtn4">Clear Logs</button>
+
+    <script>
+        // Get references
+        const errorList4 = document.getElementById('errorList4');
+        const clearBtn4 = document.getElementById('clearBtn4');
+
+        // Load errors from LocalStorage
+        let errors4 = JSON.parse(localStorage.getItem('errorLogs4')) || [];
+
+        // Function to render errors
+        function renderErrors4() {
+            errorList4.innerHTML = '';
+            errors4.forEach((err) => {
+                const li = document.createElement('li');
+                li.textContent = `[${err.time}] ${err.message}`;
+                errorList4.appendChild(li);
+            });
+        }
+
+        // Function to log errors
+        function logError4(message) {
+            const errorObj4 = {
+                message: message,
+                time: new Date().toLocaleString()
+            };
+            errors4.push(errorObj4);
+            localStorage.setItem('errorLogs4', JSON.stringify(errors4));
+            console.error(message); // also logs in console
+            renderErrors4();
+        }
+
+        // Clear logs
+        clearBtn4.addEventListener('click', () => {
+            errors4 = [];
+            localStorage.removeItem('errorLogs4');
+            renderErrors4();
+        });
+
+        // Example errors
+        logError4('Failed to fetch user data!');
+        logError4('Unexpected token in JSON response.');
+
+        // Render on page load
+        renderErrors4();
+    </script>
+    <hr>
+
+    <!-- Project-5 -->
+    <h4>Mini Projects 5: Form Validator with Custom Errors</h4>
+
+    <form id="form5">
+        <input type="text" id="name5" placeholder="Name">
+        <input type="number" id="age5" placeholder="Age">
+        <input type="email" id="email5" placeholder="Email">
+        <input type="password" id="password5" placeholder="Password">
+        <button type="submit">Submit</button>
+    </form>
+
+    <ul id="errorList5"></ul>
+
+    <script>
+        // Get references
+        const form5 = document.getElementById('form5');
+        const errorList5 = document.getElementById('errorList5');
+
+        // Custom error classes
+        class InvalidNameError5 extends Error { }
+        class InvalidAgeError5 extends Error { }
+        class InvalidEmailError5 extends Error { }
+        class WeakPasswordError5 extends Error { }
+
+        // Regex for email
+        const emailRegex5 = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        // Function to validate form
+        function validateForm5(name, age, email, password) {
+            if (!name.trim()) throw new InvalidNameError5('Name cannot be empty');
+            if (isNaN(age) || age < 18 || age > 100) throw new InvalidAgeError5('Age must be between 18 and 100');
+            if (!emailRegex5.test(email)) throw new InvalidEmailError5('Invalid email format');
+            if (password.length < 6) throw new WeakPasswordError5('Password must be at least 6 characters');
+        }
+
+        // Render errors
+        function renderErrors5(errors) {
+            errorList5.innerHTML = '';
+            errors.forEach(err => {
+                const li = document.createElement('li');
+                li.textContent = err;
+                errorList5.appendChild(li);
+            });
+        }
+
+        // Form submit handler
+        form5.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const errors5 = [];
+            const name5 = document.getElementById('name5').value;
+            const age5 = parseInt(document.getElementById('age5').value);
+            const email5 = document.getElementById('email5').value;
+            const password5 = document.getElementById('password5').value;
+
+            try {
+                validateForm5(name5, age5, email5, password5);
+                alert('Form submitted successfully!');
+                form5.reset();
+            } catch (err) {
+                errors5.push(err.message);
+            }
+
+            renderErrors5(errors5);
+        });
+    </script>
+
+    <!-- Project-6 -->
+
+    <h4>Mini Projects 6: Error Logging System (Console Dashboard)</h4>
+
+    <input type="text" id="message6" placeholder="Enter your message">
+    <select id="type6">
+        <option value="log">Log</option>
+        <option value="warn">Warning</option>
+        <option value="error">Error</option>
+    </select>
+    <button id="submitBtn6">Add Log</button>
+
+    <ul id="logList6"></ul>
+
+    <script>
+        // References
+        const message6 = document.getElementById('message6');
+        const type6 = document.getElementById('type6');
+        const submitBtn6 = document.getElementById('submitBtn6');
+        const logList6 = document.getElementById('logList6');
+
+        // Store logs
+        let logs6 = [];
+
+        // Function to render logs
+        function renderLogs6() {
+            logList6.innerHTML = '';
+            logs6.forEach(log => {
+                const li = document.createElement('li');
+                li.textContent = `[${log.time}] [${log.type.toUpperCase()}] ${log.message}`;
+                li.className = log.type + '6';
+                logList6.appendChild(li);
+            });
+        }
+
+        // Function to add log
+        function addLog6(message, type) {
+            const logEntry6 = {
+                message: message,
+                type: type,
+                time: new Date().toLocaleString()
+            };
+            logs6.push(logEntry6);
+
+            // Output to console
+            if (type === 'log') console.log(message);
+            else if (type === 'warn') console.warn(message);
+            else if (type === 'error') console.error(message);
+
+            renderLogs6();
+        }
+
+        // Button click
+        submitBtn6.addEventListener('click', () => {
+            const msg = message6.value.trim();
+            const t = type6.value;
+
+            if (msg) {
+                addLog6(msg, t);
+                message6.value = '';
+            } else {
+                alert('Please enter a message!');
+            }
+        });
+    </script>
+
+
+</body>
+
+</html>

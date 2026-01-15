@@ -1,0 +1,151 @@
+/* Project-1 */
+
+#loadBtn1 {
+    padding: 10px 16px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+#sentence1 {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+#input1 {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-bottom: 10px;
+}
+
+#timer1,
+#result1 {
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+/* Project-2 */
+
+#citySelect2,
+#checkBtn2 {
+    padding: 10px 14px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+#checkBtn2 {
+    background: #0284c7;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+#aqiBox2 {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 400px;
+}
+
+#aqiBox2 p {
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+/* Project-3 */
+
+#username3,
+#searchBtn3 {
+    padding: 10px 14px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+#searchBtn3 {
+    background: #ea580c;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+#userBox3 {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 400px;
+    display: none;
+}
+
+#avatar3 {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+#userBox3 p {
+    margin: 6px 0;
+    font-weight: bold;
+}
+
+/* Project-4 */
+h4 {
+    color: #065f46;
+    margin-bottom: 15px;
+}
+
+select,
+input {
+    padding: 10px 14px;
+    margin-right: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+#result4 {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Project-5 */
+
+#resultBox5 {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 500px;
+}
+
+#resultBox5 p {
+    margin: 6px 0;
+    font-weight: bold;
+}
+
+/* Project-6 */
+#apodBox6 {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 700px;
+}
+
+#apodBox6 h3 {
+    margin-bottom: 10px;
+}
+
+#apodBox6 p {
+    margin-top: 10px;
+    font-weight: bold;
+}

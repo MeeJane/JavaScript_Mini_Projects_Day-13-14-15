@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Mini-Projects Day-14</title>
+    <link rel="stylesheet" href="CSS/js_mini_d-14.css">
+</head>
+
+<body>
+    <!-- Project-1 -->
+    <h4>Mini Project 1 : Typing Speed Tester (Fetch API)</h4>
+
+    <button id="loadBtn1">Load Sentence</button>
+
+    <p id="sentence1">Click "Load Sentence" to start</p>
+
+    <textarea id="input1" placeholder="Start typing here..." rows="4"></textarea>
+
+    <p id="timer1">Time: 0 seconds</p>
+
+    <p id="result1">Speed: 0 WPM</p>
+
+    <script>
+        let startTime1, endTime1, timerInterval1;
+
+        // Fetch random sentence
+        document.getElementById("loadBtn1").onclick = async function () {
+            let response1 = await fetch("https://api.quotable.io/random");
+            let data1 = await response1.json();
+
+            document.getElementById("sentence1").innerText = data1.content;
+            document.getElementById("input1").value = "";
+            document.getElementById("result1").innerText = "Speed: 0 WPM";
+            document.getElementById("timer1").innerText = "Time: 0 seconds";
+
+            startTimer1();
+        };
+
+        // Start timer
+        function startTimer1() {
+            startTime1 = new Date();
+            clearInterval(timerInterval1);
+
+            timerInterval1 = setInterval(() => {
+                let now1 = new Date();
+                let seconds1 = Math.floor((now1 - startTime1) / 1000);
+                document.getElementById("timer1").innerText = "Time: " + seconds1 + " seconds";
+            }, 1000);
+        }
+
+        // Calculate WPM
+        document.getElementById("input1").addEventListener("keyup", function () {
+            let typed1 = this.value;
+            let sentenceText1 = document.getElementById("sentence1").innerText;
+
+            if (typed1 === sentenceText1) {
+                endTime1 = new Date();
+                clearInterval(timerInterval1);
+
+                let timeTaken1 = (endTime1 - startTime1) / 1000;
+                let wordCount1 = sentenceText1.split(" ").length;
+                let wpm1 = Math.round((wordCount1 / timeTaken1) * 60);
+
+                document.getElementById("result1").innerText = "Speed: " + wpm1 + " WPM";
+            }
+        });
+    </script>
+
+    <hr>
+    <!-- Project-2 -->
+    <h4>Mini Project 2 : Real-Time Air Quality Checker (Fetch API)</h4>
+
+    <select id="citySelect2">
+        <option value="">Select a city</option>
+        <option value="Delhi">Delhi</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="London">London</option>
+        <option value="New York">New York</option>
+        <option value="Tokyo">Tokyo</option>
+    </select>
+
+    <button id="checkBtn2">Check AQI</button>
+
+    <div id="aqiBox2">
+        <p id="cityName2"></p>
+        <p id="aqiValue2"></p>
+        <p id="pollutants2"></p>
+        <p id="advice2"></p>
+    </div>
+
+    <script>
+        async function fetchAQI2() {
+            let city2 = document.getElementById("citySelect2").value;
+            if (!city2) return alert("Select a city");
+
+            let apiKey2 = "YOUR_API_KEY"; // Replace with your real API key from https://aqicn.org/api/
+            let url2 = `https://api.waqi.info/feed/${city2}/?token=${apiKey2}`;
+
+            try {
+                let response2 = await fetch(url2);
+                let data2 = await response2.json();
+
+                if (data2.status !== "ok") {
+                    alert("Data not available for this city");
+                    return;
+                }
+
+                let aqi2 = data2.data.aqi;
+                let pollutants2 = Object.keys(data2.data.iaqi).map(p =>
+                    `${p.toUpperCase()}: ${data2.data.iaqi[p].v}`).join(", ");
+
+                let advice2 = aqi2 <= 50 ? "Good air quality. Enjoy your day!" :
+                    aqi2 <= 100 ? "Moderate air quality. Sensitive people should be cautious." :
+                        aqi2 <= 150 ? "Unhealthy for sensitive groups." :
+                            aqi2 <= 200 ? "Unhealthy. Reduce outdoor activity." :
+                                aqi2 <= 300 ? "Very Unhealthy. Avoid outdoor activities." :
+                                    "Hazardous. Stay indoors.";
+
+                document.getElementById("cityName2").innerText = "City: " + city2;
+                document.getElementById("aqiValue2").innerText = "AQI: " + aqi2;
+                document.getElementById("pollutants2").innerText = "Pollutants: " + pollutants2;
+                document.getElementById("advice2").innerText = "Health Advice: " + advice2;
+
+            } catch (error2) {
+                alert("Error fetching AQI data");
+            }
+        }
+
+        document.getElementById("checkBtn2").addEventListener("click", fetchAQI2);
+    </script>
+
+    <hr>
+    <!-- Project-3 -->
+    <h4>MINI PROJECT 3: GitHub User Finder</h4>
+
+    <input type="text" id="username3" placeholder="Enter GitHub username">
+    <button id="searchBtn3">Search</button>
+
+    <div id="userBox3">
+        <img id="avatar3" src="" alt="" style="display:none;">
+        <p id="name3"></p>
+        <p id="bio3"></p>
+        <p id="repos3"></p>
+        <p id="followers3"></p>
+    </div>
+
+    <script>
+        document.getElementById("searchBtn3").addEventListener("click", async function () {
+            let username3 = document.getElementById("username3").value.trim();
+            if (!username3) return alert("Enter a GitHub username");
+
+            let url3 = `https://api.github.com/users/${username3}`;
+
+            try {
+                let response3 = await fetch(url3);
+
+                if (!response3.ok) {
+                    alert("User not found.");
+                    document.getElementById("userBox3").style.display = "none";
+                    return;
+                }
+
+                let data3 = await response3.json();
+
+                document.getElementById("avatar3").src = data3.avatar_url;
+                document.getElementById("avatar3").style.display = "block";
+                document.getElementById("name3").innerText = "Name: " + (data3.name || "N/A");
+                document.getElementById("bio3").innerText = "Bio: " + (data3.bio || "N/A");
+                document.getElementById("repos3").innerText = "Public Repos: " + data3.public_repos;
+                document.getElementById("followers3").innerText = "Followers: " + data3.followers;
+                document.getElementById("userBox3").style.display = "block";
+
+            } catch (error3) {
+                alert("Error fetching data");
+            }
+        });
+    </script>
+
+    <hr>
+    <!-- Project-4 -->
+    <h4>MINI PROJECT 4: Currency Converter</h4>
+
+    <select id="fromCurrency4">
+        <option value="USD">USD</option>
+        <option value="EUR">EUR</option>
+        <option value="INR">INR</option>
+        <option value="GBP">GBP</option>
+        <option value="JPY">JPY</option>
+    </select>
+
+    <select id="toCurrency4">
+        <option value="USD">USD</option>
+        <option value="EUR">EUR</option>
+        <option value="INR">INR</option>
+        <option value="GBP">GBP</option>
+        <option value="JPY">JPY</option>
+    </select>
+
+    <input type="number" id="amount4" placeholder="Enter amount" min="0">
+    <p id="result4">Converted Amount: 0</p>
+
+    <script>
+        async function convertCurrency4() {
+            let from4 = document.getElementById("fromCurrency4").value;
+            let to4 = document.getElementById("toCurrency4").value;
+            let amount4 = Number(document.getElementById("amount4").value);
+
+            if (!amount4) return;
+
+            try {
+                let url4 = `https://api.exchangerate.host/convert?from=${from4}&to=${to4}&amount=${amount4}`;
+                let response4 = await fetch(url4);
+                let data4 = await response4.json();
+
+                document.getElementById("result4").innerText = `Converted Amount: ${data4.result.toFixed(2)} ${to4}`;
+            } catch (error4) {
+                alert("Error fetching exchange rate");
+            }
+        }
+
+        // Event listeners
+        document.getElementById("fromCurrency4").addEventListener("change", convertCurrency4);
+        document.getElementById("toCurrency4").addEventListener("change", convertCurrency4);
+        document.getElementById("amount4").addEventListener("input", convertCurrency4);
+    </script>
+
+    <hr>
+    <!-- Project-6 -->
+    <h4>Mini project 5 :Dictionary App</h4>
+
+    <input type="text" id="word5" placeholder="Enter a word">
+    <button id="searchBtn5">Search</button>
+
+    <div id="resultBox5">
+        <p id="wordTitle5"></p>
+        <p id="phonetic5"></p>
+        <p id="meaning5"></p>
+    </div>
+
+    <script>
+        document.getElementById("searchBtn5").addEventListener("click", async function () {
+            let word5 = document.getElementById("word5").value.trim();
+            if (!word5) return alert("Enter a word");
+
+            let url5 = `https://api.dictionaryapi.dev/api/v2/entries/en/${word5}`;
+
+            try {
+                let response5 = await fetch(url5);
+                if (!response5.ok) throw new Error("Word not found");
+
+                let data5 = await response5.json();
+
+                let entry5 = data5[0];
+                let meanings5 = entry5.meanings.map(m => m.definitions[0].definition).join("; ");
+
+                document.getElementById("wordTitle5").innerText = "Word: " + entry5.word;
+                document.getElementById("phonetic5").innerText = "Phonetic: " + (entry5.phonetic || "N/A");
+                document.getElementById("meaning5").innerText = "Meaning: " + meanings5;
+
+            } catch (error5) {
+                alert("Word not found or error fetching data");
+            }
+        });
+    </script>
+
+    <hr>
+    <!-- Project-6 -->
+    <h4>Mini project 6 : NASA Picture of the Day Viewer</h4>
+
+    <input type="date" id="date6">
+    <button id="fetchBtn6">Fetch Picture</button>
+
+    <div id="apodBox6">
+        <h3 id="title6"></h3>
+        <img id="image6" style="max-width:100%; display:none;">
+        <iframe id="video6" style="width:100%; height:400px; display:none;" frameborder="0" allowfullscreen></iframe>
+        <p id="desc6"></p>
+    </div>
+
+    <script>
+        const apiKey6 = "DEMO_KEY"; // Replace with your NASA API key if available
+
+        async function fetchAPOD6() {
+            let date6 = document.getElementById("date6").value;
+            let url6 = `https://api.nasa.gov/planetary/apod?api_key=${apiKey6}${date6 ? "&date=" + date6 : ""}`;
+
+            try {
+                let response6 = await fetch(url6);
+                let data6 = await response6.json();
+
+                document.getElementById("title6").innerText = data6.title;
+                document.getElementById("desc6").innerText = data6.explanation;
+
+                if (data6.media_type === "image") {
+                    document.getElementById("image6").src = data6.url;
+                    document.getElementById("image6").style.display = "block";
+                    document.getElementById("video6").style.display = "none";
+                } else if (data6.media_type === "video") {
+                    document.getElementById("video6").src = data6.url;
+                    document.getElementById("video6").style.display = "block";
+                    document.getElementById("image6").style.display = "none";
+                }
+
+            } catch (error6) {
+                alert("Error fetching NASA APOD");
+            }
+        }
+
+        document.getElementById("fetchBtn6").addEventListener("click", fetchAPOD6);
+
+        // Load today's picture on page load
+        fetchAPOD6();
+    </script>
+
+    <hr>
+
+
+
+
+</body>
+
+</html>
